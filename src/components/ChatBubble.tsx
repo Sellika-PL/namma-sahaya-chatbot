@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import ReactMarkdown from 'react-markdown';
 import Link from 'next/link';
 import EligibilityResultCard from './EligibilityResultCard';
 import { getSchemeById } from '@/lib/schemes';
@@ -36,12 +37,9 @@ export default function ChatBubble({ message, onSpeak, onStop, isSpeaking }: Cha
           <span className="voice-badge">🎤 Voice</span>
         )}
         <div className="bubble-content">
-          {message.content.split('\n').map((line, i) => (
-            <React.Fragment key={i}>
-              {line}
-              {i < message.content.split('\n').length - 1 && <br />}
-            </React.Fragment>
-          ))}
+          <ReactMarkdown>
+            {message.content}
+          </ReactMarkdown>
         </div>
 
         {message.role === 'assistant' && message.matchedEligibility && message.matchedEligibility.length > 0 && (
